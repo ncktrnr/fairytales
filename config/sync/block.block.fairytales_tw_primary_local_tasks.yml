@@ -1,0 +1,22 @@
+uuid: 3ef721db-d1a2-49be-bbc6-a7038bc58c88
+langcode: en
+status: true
+dependencies:
+  theme:
+    - fairytales_tw
+_core:
+  default_config_hash: A_KsAw1fyIvdBubmxkvtCtoSuV62cVV-p0RSPnvqc9U
+id: fairytales_tw_primary_local_tasks
+theme: fairytales_tw
+region: highlighted
+weight: -4
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: 'Primary tabs'
+  label_display: '0'
+  provider: core
+  primary: true
+  secondary: false
+visibility: {  }

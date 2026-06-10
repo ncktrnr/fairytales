@@ -1,0 +1,22 @@
+uuid: 33e0a96b-c364-429f-8be2-9eaabc1a4732
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - fairytales_tw
+_core:
+  default_config_hash: G4iNGvy_k2yNIEH_FJmbkvgBBar1etJIhKJYuygT7hU
+id: fairytales_tw_content
+theme: fairytales_tw
+region: content
+weight: -4
+provider: null
+plugin: system_main_block
+settings:
+  id: system_main_block
+  label: 'Main page content'
+  label_display: '0'
+  provider: system
+visibility: {  }

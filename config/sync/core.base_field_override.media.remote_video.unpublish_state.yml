@@ -1,0 +1,20 @@
+uuid: 02f7ac62-46e1-4321-9a2c-9030f23ca866
+langcode: en
+status: true
+dependencies:
+  config:
+    - media.type.remote_video
+  module:
+    - options
+id: media.remote_video.unpublish_state
+field_name: unpublish_state
+entity_type: media
+bundle: remote_video
+label: 'Unpublish state'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

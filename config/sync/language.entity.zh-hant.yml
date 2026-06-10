@@ -1,0 +1,9 @@
+uuid: dad3c28c-8b38-4e24-b339-f8083b706b07
+langcode: en
+status: true
+dependencies: {  }
+id: zh-hant
+label: 'Chinese, Traditional'
+direction: ltr
+weight: 1
+locked: false

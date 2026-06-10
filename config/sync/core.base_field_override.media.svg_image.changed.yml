@@ -1,0 +1,18 @@
+uuid: 65ed672c-d05d-4a50-a918-09f0176ee6f3
+langcode: en
+status: true
+dependencies:
+  config:
+    - media.type.svg_image
+id: media.svg_image.changed
+field_name: changed
+entity_type: media
+bundle: svg_image
+label: Changed
+description: 'The time the media item was last edited.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: changed
