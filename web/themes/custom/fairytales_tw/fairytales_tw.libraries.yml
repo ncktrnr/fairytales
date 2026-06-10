@@ -111,3 +111,9 @@ user:
     component:
       css/components/user.css:
         weight: -10
+alpine:
+  js:
+    dist/js/alpine.min.js:
+      minified: true
+      attributes:
+        defer: true

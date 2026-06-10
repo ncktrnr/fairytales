@@ -1,1 +1,108 @@
+@import url('https://fonts.googleapis.com/css2?family=Chiron+Sung+HK:ital,wght@0,200..900;1,200..900&family=Lexend:wght@100..900&display=swap');
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+
+@theme {
+    --font-display: "Chiron Sung HK", serif;
+    --font-body: "Chiron Sung HK", sans-serif;
+    --color-ft-mist: oklch(0.9829 0.0473 37.70);       /* mist #fff8e7 */
+    --color-ft-evergreen: oklch(0.2852 0.0281 157.05); /* evergreen #053225 */
+    --color-ft-sun: oklch(0.8061 0.1246 48.41);     /* sun #e6b93f */
+    --color-ft-lava: oklch(0.3552 0.1311 18.07);   /* lava #720e07 */
+    --color-ft-bordeaux: oklch(0.2527 0.0903 14.58);      /* bordeaux #45050c */
+}
+
+@layer base {
+  :root {
+    --font-display: "Chiron Sung HK", serif;
+    --font-body: "Chiron Sung HK", sans-serif;
+  }
+
+  body {
+    font-family: var(--font-body); 
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+
+  p, span, a, li, ol, strong, em, b, i {
+    font-family: var(--font-body);
+  }
+  h1 {
+    @apply text-4xl font-bold mt-8 mb-4;
+  }
+  h2 {
+    @apply text-3xl font-bold mt-8 mb-4;
+  }
+  h3 {
+    @apply text-2xl font-bold mt-6 mb-3;
+  }
+  h4 {
+    @apply text-xl font-bold mt-6 mb-2;
+  }
+  h5 {
+    @apply text-lg font-bold mt-4 mb-2;
+  }
+  h6 {
+    @apply text-base font-bold mt-4 mb-2;
+  }
+  p {
+    @apply mb-4 leading-relaxed;
+  }
+  a {
+    @apply text-neutral-600 hover:text-neutral-500 underline;
+  }
+  ul {
+    @apply list-disc list-outside mb-4 ml-6;
+  }
+  ol {
+    @apply list-decimal list-outside mb-4 ml-6;
+  }
+  li {
+    @apply mb-1;
+  }
+  li > ul,
+  li > ol {
+    @apply mb-0 mt-1;
+  }
+  blockquote {
+    @apply border-l-4 border-neutral-300 pl-4 italic text-neutral-700 my-4;
+  }
+
+  input {
+    @apply border border-neutral-500;
+  }
+}
+
+@layer components {
+  .prose {
+    font-family: var(--font-body);
+  }
+  .prose h1,
+  .prose h2,
+  .prose h3,
+  .prose h4,
+  .prose h5,
+  .prose h6 {
+    font-family: var(--font-display);
+  }
+  .block,
+  .node {
+    @apply mb-4;
+  }
+
+  .tabs li a {
+    @apply border rounded no-underline bg-black/10 text-black;
+    @apply block m-0 px-3 py-4;
+
+    &.is-active {
+      @apply bg-black/60 text-white;
+    }
+  }
+}
+
+[x-cloak] {
+  display: none !important;
+}
