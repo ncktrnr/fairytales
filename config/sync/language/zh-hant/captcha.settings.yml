@@ -1,0 +1,3 @@
+description: 此問題用於測試您是否為人類訪客，並防止自動化的垃圾送出。
+title: CAPTCHA
+wrong_captcha_response_message: '您所輸入的 CAPTCHA 答案不正確。'

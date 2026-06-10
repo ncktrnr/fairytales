@@ -1,0 +1,20 @@
+uuid: ff276b00-518b-481f-8c24-96e6e2f843ad
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.blog
+  module:
+    - options
+id: node.blog.publish_state
+field_name: publish_state
+entity_type: node
+bundle: blog
+label: 'Publish state'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

@@ -1,0 +1,18 @@
+uuid: a8cd2f30-312f-4d88-955c-d532a6a466d9
+langcode: en
+status: true
+dependencies:
+  config:
+    - media.type.image
+id: media.image.unpublish_on
+field_name: unpublish_on
+entity_type: media
+bundle: image
+label: 'Unpublish on'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: timestamp

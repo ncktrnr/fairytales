@@ -1,7 +1,7 @@
 {#
 /**
  * @file
- * Theme override to display a single page.
+ * Default theme implementation to display a single page.
  *
  * The doctype, html, head and body tags are not in this template. Instead they
  * can be found in the html.html.twig template in this directory.
@@ -21,6 +21,7 @@
  *   linking to the front page. This includes the language domain or prefix.
  *
  * Page content (in order of occurrence in the default page.html.twig):
+ * - messages: Status and error messages. Should be displayed prominently.
  * - node: Fully loaded node, if there is an automatically-loaded node
  *   associated with the page and the node ID is the second argument in the
  *   page's path (e.g. node/12345 and node/12345/revisions, but not
@@ -38,52 +39,146 @@
  * - page.footer: Items for the footer region.
  * - page.breadcrumb: Items for the breadcrumb region.
  *
- * @see \Drupal\Core\Theme\ThemePreprocess::preprocessPage()
+ * Additional:
+ * - rendered_by_canvas: Whether the current page is a Canvas landing page, or a node
+ *   rendered by a Canvas content template.
+ *
+ * @see template_preprocess_page()
  * @see html.html.twig
+ *
+ * @ingroup themeable
  */
 #}
-<div class="layout-container">
+{{ attach_library('fairytales_tw/alpine') }}
+<div class="flex flex-col min-h-screen">
 
-  <header role="banner">
-    <div class="container z-20 flex items-end justify-between w-full gap-8 px-4 py-4 mx-auto">
-      {{ page.header }}
+  <header
+    x-data="{ open: false }"
+    @keydown.escape.window="open = false"
+    x-effect="document.body.classList.toggle('overflow-hidden', open)"
+    role="banner"
+    class="top-0 z-50 border-b sm:sticky bg-green-50 border-green-200"
+  >
+    <div class="container relative z-50 flex items-center justify-between h-20 gap-6 px-4 mx-auto sm:px-0">
+
+      {# Site branding / header region #}
+      <div class="flex items-center gap-6 shrink-0">
+        {{ page.header }}
+      </div>
+
+      {# Desktop menu + mobile menu panel, one render of page.primary_menu #}
+      {% if page.primary_menu %}
+        <nav
+          id="primary-navigation"
+          aria-label="Main navigation"
+          :aria-hidden="open ? 'false' : 'true'"
+          class="fixed bottom-0 left-0 right-0 z-40 w-full overflow-y-auto transition duration-300 ease-out border-t shadow-xl top-20 bg-green-50 border-green-200 lg:static lg:z-auto lg:w-auto lg:overflow-visible lg:border-0 lg:shadow-none lg:bg-transparent"
+          :class="open
+            ? 'translate-x-0 opacity-100 pointer-events-auto'
+            : 'translate-x-full opacity-0 pointer-events-none lg:translate-x-0 lg:opacity-100 lg:pointer-events-auto'"
+          x-cloak
+        >
+          <div class="container px-6 py-8 mx-auto lg:p-0">
+            {{ page.primary_menu }}
+          </div>
+        </nav>
+      {% endif %}
+
+      {# Mobile menu button #}
+      {% if page.primary_menu %}
+  <button
+    type="button"
+    class="relative z-50 grid w-12 h-12 rounded-full place-items-center text-green-900 lg:hidden hover:bg-green-100 focus:outline-none focus:ring-2 focus:ring-teal-600 focus:ring-offset-2 focus:ring-offset-green-50"
+    aria-controls="primary-navigation"
+    :aria-expanded="open ? 'true' : 'false'"
+    aria-label="Toggle main menu"
+    @click="open = !open"
+  >
+    <span class="sr-only">Toggle main menu</span>
+
+    <span
+      aria-hidden="true"
+      class="relative inline-block w-8 h-8"
+    >
+      <span
+        class="absolute left-1/2 top-1/2 block h-[3px] w-7 -translate-x-1/2 origin-center rounded-full bg-current transition-all duration-200 ease-out"
+        :class="open ? '-translate-y-1/2 rotate-45' : '-translate-y-[9px] rotate-0'"
+      ></span>
+
+      <span
+        class="absolute left-1/2 top-1/2 block h-[3px] w-7 -translate-x-1/2 -translate-y-1/2 origin-center rounded-full bg-current transition-all duration-150 ease-out"
+        :class="open ? 'scale-x-0 opacity-0' : 'scale-x-100 opacity-100'"
+      ></span>
+
+      <span
+        class="absolute left-1/2 top-1/2 block h-[3px] w-7 -translate-x-1/2 origin-center rounded-full bg-current transition-all duration-200 ease-out"
+        :class="open ? '-translate-y-1/2 -rotate-45' : 'translate-y-[7px] rotate-0'"
+      ></span>
+    </span>
+  </button>
+
+
+      {% endif %}
     </div>
+
+    {# Mobile overlay #}
+    {% if page.primary_menu %}
+      <div
+        x-show="open"
+        x-transition.opacity.duration.200ms
+        x-cloak
+        @click="open = false"
+        class="fixed inset-0 z-30 bg-green-900/30 lg:hidden"
+        aria-hidden="true"
+      ></div>
+    {% endif %}
   </header>
 
-  {{ page.primary_menu }}
-  {{ page.secondary_menu }}
 
-  {{ page.breadcrumb }}
+  {% if page.highlighted %}
+          {{ page.highlighted }}
+  {% endif %}
 
-  {{ page.highlighted }}
+  {% if page.help %}
+          {{ page.help }}
+  {% endif %}
 
-  {{ page.help }}
+  {% if page.breadcrumb %}
+    <div class="container px-6 py-4 mx-auto">
+          {{ page.breadcrumb }}
+    </div>
+  {% endif %}
 
-  <main role="main">
-    <a id="main-content" tabindex="-1"></a>{# link is in html.html.twig #}
+  {% block main %}
+  <main id="main" role="main" class="flex-1">
+    <a id="main-content" tabindex="-1"></a>
 
-    <div class="layout-content">
-      {{ page.content }}
-    </div>{# /.layout-content #}
+    <div class="py-12 sm:px-4 sm:mx-2 md:mx-4">
+      <div class="container px-4 mx-auto sm:px-0">
 
-    {% if page.sidebar_first %}
-      <aside class="layout-sidebar-first" role="complementary">
-        {{ page.sidebar_first }}
-      </aside>
-    {% endif %}
+          {% if page.sidebar_first %}
+              {{ page.sidebar_first }}
+          {% endif %}
 
-    {% if page.sidebar_second %}
-      <aside class="layout-sidebar-second" role="complementary">
-        {{ page.sidebar_second }}
-      </aside>
-    {% endif %}
+            {{ page.content }}
 
+          {% if page.sidebar_second %}
+              {{ page.sidebar_second }}
+          {% endif %}
+
+      </div>
+    </div>
   </main>
+  {% endblock %}
+
 
   {% if page.footer %}
-    <footer role="contentinfo">
-      {{ page.footer }}
+    <footer role="contentinfo" class="px-0 py-12 mx-0 mb-4 bg-green-600 sm:px-4 rounded-b-3xl sm:rounded-3xl sm:mx-2 md:mx-4 min-h-56">
+      <div class="container px-4 mx-auto text-white">
+        {{ page.footer }}
+      </div>
+      <div class="container px-4 py-6 mx-auto text-white border-t border-green-300">© {{ 'now' | date('Y') }} Fairytales</div>
     </footer>
   {% endif %}
 
-</div>{# /.layout-container #}
+</div>

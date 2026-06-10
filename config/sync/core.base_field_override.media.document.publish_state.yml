@@ -1,0 +1,20 @@
+uuid: 9525948c-5ff4-42a6-83d4-65da4ffcdf3f
+langcode: en
+status: true
+dependencies:
+  config:
+    - media.type.document
+  module:
+    - options
+id: media.document.publish_state
+field_name: publish_state
+entity_type: media
+bundle: document
+label: 'Publish state'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

@@ -1,0 +1,18 @@
+uuid: 81505cc9-a3aa-4229-a47b-1f96d4ee6085
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.tags
+id: taxonomy_term.tags.unpublish_on
+field_name: unpublish_on
+entity_type: taxonomy_term
+bundle: tags
+label: 'Unpublish on'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: timestamp

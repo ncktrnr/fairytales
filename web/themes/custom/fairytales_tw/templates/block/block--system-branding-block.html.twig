@@ -14,17 +14,19 @@
  */
 #}
 {% block content %}
-  {% if site_logo %}
-    <a href="{{ path('<front>') }}" rel="home" class="site-logo">
-      <img src="{{ site_logo }}" alt="{{ 'Home'|t }}" fetchpriority="high" />
-    </a>
-  {% endif %}
-  {% if site_name %}
-    <div class="site-name">
-      <a href="{{ path('<front>') }}" rel="home">{{ site_name }}</a>
-    </div>
-  {% endif %}
-  {% if site_slogan %}
-    <div class="site-slogan">{{ site_slogan }}</div>
-  {% endif %}
+  <div class="flex items-center group">
+    {% if site_logo %}
+      <a href="{{ path('<front>') }}" rel="home" class="mr-2 w-[50px] h-auto shrink-0">
+        <img src="{{ site_logo }}" alt="{{ 'Home'|t }}" fetchpriority="high" />
+      </a>
+    {% endif %}
+    {% if site_name %}
+      <div class="site-name pb-1 text-2xl transition-colors lg:text-3xl site-name font-display whitespace-nowrap hover:text-green-500">
+        <a href="{{ path('<front>') }}" rel="home">{{ site_name }}</a>
+      </div>
+    {% endif %}
+    {% if site_slogan %}
+      <div class="site-slogan">{{ site_slogan }}</div>
+    {% endif %}
+  </div>
 {% endblock %}

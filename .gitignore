@@ -63,3 +63,22 @@
 /drush
 /drupal.phar
 /drupal
+
+# Ignore Lando overrides
+.lando.local.yml
+
+# Ignore MacOS files
+.DS_Store
+
+# Environment files
+/.env
+
+# Ignore DB dumps
+*.sql
+*.sql.gz
+*.sql.gz.gz
+*.mysql
+*.mysql.gz
+
+#Node modules anywhere
+**/node_modules

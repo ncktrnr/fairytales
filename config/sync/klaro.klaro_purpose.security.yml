@@ -1,0 +1,10 @@
+uuid: a5b24402-0f3b-4abe-9b52-3df9d9a9b11e
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: viRP54gfVbiAJggsHB02B_iBsSqhc8KLC7lngFFBP5Q
+id: security
+label: Security
+description: ''
+weight: 4

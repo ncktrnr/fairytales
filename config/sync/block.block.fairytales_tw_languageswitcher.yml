@@ -1,0 +1,20 @@
+uuid: 7482d288-47ee-4dc4-82c6-870d96fb4848
+langcode: en
+status: true
+dependencies:
+  module:
+    - language
+  theme:
+    - fairytales_tw
+id: fairytales_tw_languageswitcher
+theme: fairytales_tw
+region: primary_menu
+weight: -4
+provider: null
+plugin: 'language_block:language_interface'
+settings:
+  id: 'language_block:language_interface'
+  label: 'Language switcher'
+  label_display: '0'
+  provider: language
+visibility: {  }

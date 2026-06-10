@@ -1,0 +1,11 @@
+uuid: b2bad751-ed38-40ae-907a-ab0e9a6373a1
+langcode: en
+status: true
+dependencies:
+  module:
+    - media
+id: media.token
+label: Token
+description: null
+targetEntityType: media
+cache: true

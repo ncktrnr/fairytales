@@ -1,0 +1,20 @@
+uuid: 3f51b1ef-4b7c-4d72-bab3-4228a957bfb2
+langcode: en
+status: true
+dependencies:
+  theme:
+    - fairytales_tw
+_core:
+  default_config_hash: bXIY_bcTLD1-0gwNQhWPHANNy6hQa_RxJgvHxKhNS2E
+id: fairytales_tw_primary_admin_actions
+theme: fairytales_tw
+region: highlighted
+weight: -5
+provider: null
+plugin: local_actions_block
+settings:
+  id: local_actions_block
+  label: 'Primary admin actions'
+  label_display: '0'
+  provider: core
+visibility: {  }
