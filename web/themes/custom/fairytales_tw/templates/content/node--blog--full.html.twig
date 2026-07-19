@@ -1,0 +1,46 @@
+{#
+/**
+ * @file
+ * Full-page display for an article (blog) node.
+ *
+ * Title is rendered by the page-title block; this template handles the
+ * publication date, featured image, body and tags.
+ */
+#}
+{%
+  set classes = [
+    'node',
+    'node--type-' ~ node.bundle|clean_class,
+    not node.isPublished() ? 'node--unpublished',
+    'node--view-mode-' ~ view_mode|clean_class,
+  ]
+%}
+{{ attach_library('fairytales_tw/node') }}
+<article{{ attributes.addClass(classes) }}>
+
+  {{ title_prefix }}
+  {{ title_suffix }}
+
+  <div class="max-w-prose mx-auto mb-8 text-sm text-green-700">
+    <time datetime="{{ node.getCreatedTime|format_date('html_date') }}">
+      {{ node.getCreatedTime|format_date('custom', 'j F Y') }}
+    </time>
+  </div>
+
+  {% if content.field_featured_image|render %}
+    <div class="mb-8 overflow-hidden rounded-3xl">
+      {{ content.field_featured_image }}
+    </div>
+  {% endif %}
+
+  <div{{ content_attributes.addClass('node__content', 'prose', 'lg:prose-lg', 'mx-auto', 'mb-12') }}>
+    {{ content|without('field_featured_image', 'field_tags') }}
+  </div>
+
+  {% if content.field_tags|render %}
+    <div class="max-w-prose mx-auto mb-12 text-sm">
+      {{ content.field_tags }}
+    </div>
+  {% endif %}
+
+</article>
